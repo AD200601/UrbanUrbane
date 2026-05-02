@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanUrbane | Home</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+    </style>
+    <link rel="icon" sizes="32x32" href="images/logo.png">
+</head>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Josefin Sans', sans-serif;
+    background-image: url('https://t3.ftcdn.net/jpg/04/49/52/90/360_F_449529015_hXFU6d976wUVBPjFRVTWD6u9MwdhXjAU.jpg');
+    background-repeat: no-repeat;       
+    background-attachment: fixed;   
+    background-position: center;  
+    background-size: cover;   
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.2);  
+    pointer-events: none;         
+    z-index: -1;                   
+}
+
+.navbar {
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: transparent;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-right: 60px;
+}
+
+.logo span a {
+    color: white;
+    text-decoration: none;
+}
+.nav-center {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-center li a {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    padding: 8px 22px;
+    border-radius: 50px;
+    transition: background 0.25s ease, color 0.25s ease;
+    display: block;
+}
+
+.nav-center li a:hover,
+.nav-center li a.active {
+    background: rgb(255, 254, 254);
+    color: #000000;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.nav-right {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 10px;
+    padding: 0;
+}
+
+.nav-right li a {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    padding: 8px 18px;
+    margin-left: 25px;
+    border-radius: 50px;
+    transition: background 0.25s ease, color 0.25s ease;
+    display: block;
+}
+
+.nav-right li a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.nav-right a#login-btn {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.87rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    padding: 10px 18px;
+    border-radius: 50px;
+    transition: background 0.25s ease, color 0.25s ease;
+    display: block;
+}
+
+.nav-right a#login-btn:hover {
+    background: rgba(179, 179, 179, 0.721);
+}
+
+.nav-right li:last-child a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0);
+    color: #111111;
+    font-weight: 1000;
+}
+
+.nav-right li:last-child a:hover {
+    background: rgba(179, 179, 179, 0.721);
+}
+
+.cart-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.cart-count-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #c9a96e;
+    color: #111;
+    font-size: 10px;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Josefin Sans', sans-serif;
+}
+
+.cart-link svg {
+    width: 20px;
+    height: 20px;
+    fill: #ffffff; 
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 820px;
+    padding: 0 24px;
+    animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-badge {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50px;
+    padding: 8px 22px;
+    backdrop-filter: blur(8px);
+}
+
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.hero-sub {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.04em;
+    max-width: 520px;
+    line-height: 1.7;
+}
+
+.hero-btn {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #111111;
+    background: #ffffff;
+    text-decoration: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    margin-top: 8px;
+    transition: background 0.25s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hero-btn:hover {
+    background: rgba(255, 255, 255, 0.88);
+    transform: translateY(-5px);
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    color: white;
+    padding: 60px 20px;
+}
+
+footer p a {
+    text-decoration: none;
+    color: white;
+}
+
+</style>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span><a href="index.html">UrbanUrbane</a></span>
+        </div>
+        <ul class="nav-center">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="uu-sale.html">Sale</a></li>
+            <li><a href="uu-about.html">About Us</a></li>
+        </ul>
+        <ul class="nav-right">
+            <li><a id="login-btn" href="uu-login-signup.html">Login</a></li>
+            <li>
+                <a href="uu-cart.html" class="cart-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3">
+                        <path d="M223.5-103.5Q200-127 200-160t23.5-56.5Q247-240 280-240t56.5 23.5Q360-193 360-160t-23.5 56.5Q313-80 280-80t-56.5-23.5Zm400 0Q600-127 600-160t23.5-56.5Q647-240 680-240t56.5 23.5Q760-193 760-160t-23.5 56.5Q713-80 680-80t-56.5-23.5ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68-39.5t-2-78.5l54-98-144-304H40v-80h130l38 80Zm134 280h280-280Z"/>
+                    </svg>
+                    <span class="cart-count-badge">0</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Where style is timeless,<br>trends are effortless,<br>fashion, elevated</h1>
+            <p class="hero-sub">Designed for your individuality. Discover today!</p>
+            <a href="uu-newcollec.html" class="hero-btn">New Collection →</a>
+        </div>
+    </section>
+    <footer>
+        <p>© 2026 UrbanUrbane</p>
+        <p><a href="uu-privacypolicy.html">Privacy Policy</a> | Contact - 9812345678</p>
+    </footer>
+
+    <script src="uu-cart.js"></script>
+    <script src="uu-navbar.js"></script>
+</body>
+</html>

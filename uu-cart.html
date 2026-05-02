@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanUrbane | My Cart</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap">
+    <link rel="icon" sizes="32x32" href="images/logo.png">
+    <link rel="stylesheet" href="uu-login-signup.css">
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; }
+ 
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background: #111;
+            color: #e3e3e3;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+ 
+        .cart-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .cart-count-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #c9a96e;
+            color: #111;
+            font-size: 10px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Josefin Sans', sans-serif;
+        }
+ 
+        .cart-page {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+ 
+        .cart-page h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            font-weight: 400;
+            color: #c9a96e;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+ 
+        .cart-page .cart-subtitle {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+ 
+        .cart-layout {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .cart-items-col {
+            flex: 1;
+        }
+ 
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .cart-item:hover { 
+            border-color: #c9a96e44; 
+        }
+ 
+        .cart-item-img {
+            width: 90px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: #222;
+        }
+ 
+        .cart-item-info {
+            flex: 1;
+        }
+ 
+        .cart-item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #e3e3e3;
+            margin-bottom: 6px;
+        }
+ 
+        .cart-item-price {
+            color: #888;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+ 
+        .cart-qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 1px solid #333;
+            border-radius: 4px;
+            width: fit-content;
+        }
+ 
+        .qty-btn {
+            background: #222;
+            color: #e3e3e3;
+            border: none;
+            width: 32px;
+            height: 32px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+        .qty-btn:first-child { 
+            border-radius: 4px 0 0 4px; 
+        }
+
+        .qty-btn:last-child  { 
+            border-radius: 0 4px 4px 0; 
+        }
+
+        .qty-btn:hover { 
+            background: #c9a96e; color: #111; 
+        }
+ 
+        .qty-display {
+            min-width: 36px;
+            text-align: center;
+            font-size: 14px;
+            padding: 0 8px;
+            border-left: 1px solid #333;
+            border-right: 1px solid #333;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+ 
+        .cart-item-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+ 
+        .cart-item-total {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: #c9a96e;
+            font-weight: 600;
+        }
+ 
+        .cart-remove-btn {
+            background: none;
+            border: 1px solid #333;
+            color: #888;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Josefin Sans', sans-serif;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s;
+        }
+        .cart-remove-btn:hover { 
+            color: #ff6b6b; 
+            border-color: #ff6b6b; 
+        }
+ 
+        .cart-summary-col {
+            width: 300px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 90px;
+        }
+ 
+        #cart-summary {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            padding: 24px;
+        }
+ 
+        #cart-summary h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #e3e3e3;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+ 
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: #aaa;
+            letter-spacing: 0.5px;
+        }
+ 
+        .summary-row.total {
+            border-top: 1px solid #333;
+            padding-top: 14px;
+            margin-top: 14px;
+            color: #e3e3e3;
+            font-size: 15px;
+            font-weight: 600;
+        }
+ 
+        .summary-row.total span:last-child {
+            color: #c9a96e;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+        }
+ 
+        #free-ship-note {
+            display: none;
+            font-size: 11px;
+            color: #c9a96e;
+            background: #c9a96e15;
+            border: 1px solid #c9a96e44;
+            border-radius: 4px;
+            padding: 8px 10px;
+            margin: 12px 0;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+ 
+        .cart-btn-primary {
+            display: block;
+            background: #c9a96e;
+            color: #111;
+            text-align: center;
+            padding: 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 700;
+            font-family: 'Josefin Sans', sans-serif;
+            margin-top: 16px;
+            transition: background 0.2s;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+
+        .cart-btn-primary:hover { 
+            background: #b8934f; 
+        }
+ 
+        .cart-btn-secondary {
+            display: block;
+            background: transparent;
+            color: #c9a96e;
+            text-align: center;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid #c9a96e;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-family: 'Josefin Sans', sans-serif;
+            margin-top: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+            width: 100%;
+        }
+        .cart-btn-secondary:hover { 
+            background: #c9a96e15; 
+        }
+ 
+        .cart-clear-btn {
+            display: block;
+            background: transparent;
+            color: #666;
+            text-align: center;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #333;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-family: 'Josefin Sans', sans-serif;
+            margin-top: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .cart-clear-btn:hover { 
+            color: #ff6b6b; 
+            border-color: #ff6b6b; 
+        }
+ 
+        .cart-empty {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            text-align: center;
+            margin-left: 330px;
+            padding: 60px 20px;
+            color: #555;
+        }
+
+        .cart-empty svg { 
+            margin-bottom: 20px; 
+            margin-left: 147px;
+            opacity: 0.6; 
+        }
+
+        .cart-empty h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #666;
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+
+        .cart-empty p { 
+            font-size: 13px; 
+            margin-bottom: 28px; 
+            letter-spacing: 0.5px; 
+        }
+
+        .cart-empty .cart-btn-primary { 
+            max-width: 220px; 
+            margin: 0 auto 10px; 
+        }
+
+        .cart-empty .cart-btn-secondary { 
+            max-width: 220px; 
+            margin: 0 auto; 
+        }
+ 
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            color: white;
+            padding: 60px 20px;
+        }
+        
+        footer p a {
+            text-decoration: none;
+            color: white;
+        }
+
+        
+ 
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span><a href="index.html">UrbanUrbane</a></span>
+        </div>
+        <ul class="nav-center">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="uu-sale.html">Sale</a></li>
+            <li><a href="uu-about.html">About Us</a></li>
+        </ul>
+        <ul class="nav-right">
+            <li><a id="login-btn" href="uu-login-signup.html">Login</a></li>
+            <li>
+                <a href="uu-cart.html" class="cart-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3">
+                        <path d="M223.5-103.5Q200-127 200-160t23.5-56.5Q247-240 280-240t56.5 23.5Q360-193 360-160t-23.5 56.5Q313-80 280-80t-56.5-23.5Zm400 0Q600-127 600-160t23.5-56.5Q647-240 680-240t56.5 23.5Q760-193 760-160t-23.5 56.5Q713-80 680-80t-56.5-23.5ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68-39.5t-2-78.5l54-98-144-304H40v-80h130l38 80Zm134 280h280-280Z"/>
+                    </svg>
+                    <span class="cart-count-badge">0</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+ 
+    <div class="cart-page">
+        <h1>My Cart</h1>
+        <p class="cart-subtitle">Review your selected items</p>
+ 
+        <div class="cart-layout">
+            <div class="cart-items-col">
+                <div id="cart-items-container">
+                </div>
+            </div>
+ 
+            <div class="cart-summary-col">
+                <div id="cart-summary" style="display:none;">
+                    <h2>Order Summary</h2>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="cart-shipping">₹49</span>
+                    </div>
+                    <div id="free-ship-note"></div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="cart-total">₹0</span>
+                    </div>
+                    <button class="cart-btn-primary" onclick="alert('Checkout Successfull!')">
+                        Proceed to Checkout →
+                    </button>
+                    <a href="uu-sale.html" class="cart-btn-secondary" id="continue-shopping-btn">Continue Shopping</a>
+                    <button class="cart-clear-btn" onclick="if(confirm('Clear entire cart?')) clearCart()">
+                        Clear Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <footer>
+        <p>© 2026 UrbanUrbane</p>
+        <p><a href="uu-privacypolicy.html">Privacy Policy</a> | Contact - 9812345678</p>
+    </footer>
+ 
+    <script src="uu-cart.js"></script>
+</body>
+</html>
